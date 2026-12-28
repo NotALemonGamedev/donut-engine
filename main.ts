@@ -88,14 +88,16 @@ namespace DonutEngine {
     let MusicHandlerArray: MusicHandler[] = []
     let MusicStopArray: MusicStop[] = []
 
+    export function CreateDonut() {
+        Donut = sprites.create(assets.image`Hitbox`, SpriteKind.Player)
+        Donut.setFlag(SpriteFlag.Invisible, true)
+        DonutImg = sprites.create(assets.image`Donut`, SpriteKind.Food)
+        DonutImg.setFlag(SpriteFlag.Ghost, true)
+        DonutImg.z = 1
+    }
+
     export function InitializeEngine(StartStage: number = 1) {
-        function CreateDonut() {
-            Donut = sprites.create(assets.image`Hitbox`, SpriteKind.Player)
-            Donut.setFlag(SpriteFlag.Invisible, true)
-            DonutImg = sprites.create(assets.image`Donut`, SpriteKind.Food)
-            DonutImg.setFlag(SpriteFlag.Ghost, true)
-            DonutImg.z = 1
-        }
+        CreateDonut()
 
         Lives = 3
         LifeCounter = []
@@ -458,7 +460,7 @@ namespace DonutEngine {
         ScreenShake(100, 4)
     }
 
-    let CurrentAnimation = ""
+    export let CurrentAnimation = ""
 
     export function SetDonutAnimation(Animation: Image[], Name: string, Interval: number, Loop: boolean = true) {
         if (CurrentAnimation != Name) {
@@ -467,9 +469,9 @@ namespace DonutEngine {
         }
     }
 
-    let SemiSolids: tiles.Location[] = []
+    export let SemiSolids: tiles.Location[] = []
 
-    function SemisolidCheck(Sprite: Sprite): boolean {
+    export function SemisolidCheck(Sprite: Sprite): boolean {
         if (Sprite.vy < 0) return false
 
         for (let Tile of SemiSolids) {
