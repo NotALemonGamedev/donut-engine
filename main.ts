@@ -351,6 +351,8 @@ namespace DonutEngine {
 
         StageComplete = false
         CameraButtonLock = false
+        InputLocked = false
+        MovementLocked = false
         Donut.setStayInScreen(false)
 
         SpriteSpawnArray = []
