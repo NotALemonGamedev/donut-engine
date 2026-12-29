@@ -357,8 +357,8 @@ namespace DonutEngine {
 
         for (let StageHandler of StageHandlerArray) {
             if (StageHandler(Stage, Part)) break
-            PlayMusic(Stage)
         }
+        PlayMusic(Stage)
 
         for (let Tile of tiles.getTilesByType(EngineTiles.Spawn)) {
             tiles.setTileAt(Tile, EngineTiles.Transparency)
