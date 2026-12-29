@@ -451,19 +451,21 @@ namespace DonutEngine {
     }
 
     export function ApplyKnockback(Sprite: Sprite, Direction: number, Vy: number, Vx: number) {
-        Sprite.vy = -Vy
-        Sprite.vx = -Direction * Vx
-        ScreenShake(100, 4)
-        if (Sprite == Donut) {
-            MovementLocked = true
-            JumpBuffer = 0
-            CoyoteTimer = 0
-            FullJump = false
-            CurrentJumpState = JumpState.Rising
-            Iframes()
-            pause(400)
-            if (Lives > 0) MovementLocked = false
-        }
+        timer.background(function() {
+            Sprite.vy = -Vy
+            Sprite.vx = -Direction * Vx
+            ScreenShake(100, 4)
+            if (Sprite == Donut) {
+                MovementLocked = true
+                JumpBuffer = 0
+                CoyoteTimer = 0
+                FullJump = false
+                CurrentJumpState = JumpState.Rising
+                Iframes()
+                pause(400)
+                if (Lives > 0) MovementLocked = false
+            }
+        })
     }
 
     export let CurrentAnimation = ""
@@ -538,7 +540,7 @@ namespace DonutEngine {
                 music.play(music.createSoundEffect(WaveShape.Noise, 1641, 1, 255, 0, 100, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.InBackground)
             }
         } else if (Sound == "Dead") {
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < 2; i++) {
                 music.play(music.createSoundEffect(WaveShape.Triangle, 681, 1, 255, 0, 1000, SoundExpressionEffect.Vibrato, InterpolationCurve.Linear), music.PlaybackMode.InBackground)
                 music.play(music.createSoundEffect(WaveShape.Noise, 1641, 1, 255, 0, 1000, SoundExpressionEffect.Warble, InterpolationCurve.Linear), music.PlaybackMode.InBackground)
             }
