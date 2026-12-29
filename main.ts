@@ -352,6 +352,7 @@ namespace DonutEngine {
         StageComplete = false
         CameraButtonLock = false
         Donut.setStayInScreen(false)
+        InputLocked = true
 
         SpriteSpawnArray = []
         
@@ -361,7 +362,7 @@ namespace DonutEngine {
         for (let StageHandler of StageHandlerArray) {
             if (StageHandler(Stage, Part)) break
         }
-        PlayMusic(Stage)
+        PlayMusic(Stage, Part)
 
         for (let Tile of tiles.getTilesByType(EngineTiles.Spawn)) {
             tiles.setTileAt(Tile, EngineTiles.Transparency)
@@ -693,7 +694,7 @@ namespace DonutEngine {
         CleanupHandlerArray.push(CleanupHandler)
     }
 
-    export type MusicHandler = (Stage: number) => void
+    export type MusicHandler = (Stage: number, Part: number) => void
     export type MusicStop = () => void
 
     export function OnMusicPlay(MusicHandler: MusicHandler) {
@@ -704,8 +705,8 @@ namespace DonutEngine {
         MusicStopArray.push(MusicStop)
     }
 
-    function PlayMusic(Stage: number) {
-        for (let MusicHandler of MusicHandlerArray) MusicHandler(Stage)
+    function PlayMusic(Stage: number, Part: number) {
+        for (let MusicHandler of MusicHandlerArray) MusicHandler(Stage, Part)
     }
 
     function StopMusic() {
