@@ -1,5 +1,5 @@
-// meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.34/---simulator","cdnUrl":"https://cdn.makecode.com","version":"1.2.0","target":"arcade","targetVersion":"4.1.34","repo":"notalemongamedev/donut-engine"}
-// total=1783047 new=3.85% cached=65.38% other=30.77%
+// meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.34/---simulator","cdnUrl":"https://cdn.makecode.com","version":"1.3.0","target":"arcade","targetVersion":"4.1.34","repo":"notalemongamedev/donut-engine"}
+// total=1783055 new=3.85% cached=65.38% other=30.77%
 (function (ectx) {
 'use strict';
 const runtime = ectx.runtime;
@@ -555,7 +555,7 @@ const pxsim_pxtrt = pxsim.pxtrt;
 const pxsim_numops = pxsim.numops;
 
 
-function _main___P99105(s) {
+function _main___P124014(s) {
 let r0 = s.r0, step = s.pc;
 s.pc = -1;
 
@@ -1018,18 +1018,18 @@ switch (step) {
     s.callLocIdx = 77; s.pc = 44; return s.tmp_0;
   case 44:
     r0 = s.retval;
-    globals.Platform___97396 = (r0);
+    globals.Platform___122312 = (r0);
     r0 = undefined;
     return leave(s, r0)
   default: oops()
 } } }
-_main___P99105.info = {"start":0,"length":0,"line":0,"column":0,"endLine":0,"endColumn":0,"fileName":"pxt_modules/Donut's Adventure Soundtrack/main.ts","functionName":"<main>","argumentNames":[]}
-_main___P99105.continuations = [  ]
+_main___P124014.info = {"start":0,"length":0,"line":0,"column":0,"endLine":0,"endColumn":0,"fileName":"pxt_modules/Donut's Adventure Soundtrack/main.ts","functionName":"<main>","argumentNames":[]}
+_main___P124014.continuations = [  ]
 
-function _main___P99105_mk(s) {
+function _main___P124014_mk(s) {
     checkStack(s.depth);
     return {
-        parent: s, fn: _main___P99105, depth: s.depth + 1,
+        parent: s, fn: _main___P124014, depth: s.depth + 1,
         pc: 0, retval: undefined, r0: undefined, overwrittenPC: false, lambdaArgs: null,
   tmp_0: undefined,
   tmp_1: undefined,
@@ -44704,7 +44704,7 @@ const sprites_BaseSpriteSayRenderer__C61194_VT = mkVTable({
   },
 });
 
-const breakpoints = setupDebugger(1, ["transparency16___63816","tile11___63817","tile15___63818","tile16___63819","tile18___63820","tile17___63821","tile19___63822","tile20___63823","Platform___97396"])
+const breakpoints = setupDebugger(1, ["transparency16___63816","tile11___63817","tile15___63818","tile16___63819","tile18___63820","tile17___63821","tile19___63822","tile20___63823","Platform___122312"])
 
-return _main___P99105
+return _main___P124014
 })
