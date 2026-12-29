@@ -453,6 +453,7 @@ namespace DonutEngine {
     export function ApplyKnockback(Sprite: Sprite, Direction: number, Vy: number, Vx: number) {
         Sprite.vy = -Vy
         Sprite.vx = -Direction * Vx
+        ScreenShake(100, 4)
         if (Sprite == Donut) {
             MovementLocked = true
             JumpBuffer = 0
@@ -463,7 +464,6 @@ namespace DonutEngine {
             pause(400)
             if (Lives > 0) MovementLocked = false
         }
-        ScreenShake(100, 4)
     }
 
     export let CurrentAnimation = ""
