@@ -88,6 +88,8 @@ namespace DonutEngine {
     let MusicHandlerArray: MusicHandler[] = []
     let MusicStopArray: MusicStop[] = []
 
+    let StageClearHandlerArray: StageClearHandler[] = []
+
     let EngineTiles: CoreTiles = null
 
     export function SetEngineTiles(Tiles: CoreTiles) {
@@ -323,7 +325,8 @@ namespace DonutEngine {
                 timer.background(function () {
                     pauseUntil(() => Grounded)
                     StageComplete = true
-                    timer.after(3000, function () {
+                    StageClear(CurrentStage)
+                    timer.after(1000, function () {
                         color.startFadeFromCurrent(color.Black, 500)
                         color.pauseUntilFadeDone()
                         CurrentStage += 1
@@ -707,5 +710,15 @@ namespace DonutEngine {
     function StopMusic() {
         music.stopAllSounds()
         for (let MusicStop of MusicStopArray) MusicStop()
+    }
+
+    export type StageClearHandler = (Stage: number) => void
+
+    export function OnStageClear(StageClearHandler: StageClearHandler) {
+        StageClearHandlerArray.push(StageClearHandler)
+    }
+
+    function StageClear(Stage: number) {
+        for (let StageClearHandler of StageClearHandlerArray) StageClearHandler(Stage)
     }
 }
