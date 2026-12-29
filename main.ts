@@ -502,12 +502,12 @@ namespace DonutEngine {
         return false
     }
 
-    export function Iframes() {
+    export function Iframes(PlayHurtSound: boolean = true) {
         if (Lives <= 0) {
-            PlaySound("Dead")
+            if (PlayHurtSound) PlaySound("Dead")
             return
         }
-        PlaySound("Hurt")
+        if (PlayHurtSound) PlaySound("Hurt")
         timer.background(function() {
             Invincible = true
             for (let i = 0; i < 2; i++) {
