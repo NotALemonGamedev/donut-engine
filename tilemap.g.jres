@@ -4,48 +4,6 @@
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true
     },
-    "tile11": {
-        "data": "hwQQABAAAAAAAAAAAAAARAAAAAAAAEQRAAAAAABEESEAAAAARCJEIgAAAEQiIiJEAABEIhEhRCIARCIRIUQiIkQiESFCIiIyRCIiIkIiMjMARCIiIkQzMwAARDMjIkQzAAAARDMzIkQAAAAARDNEMwAAAAAARDNDAAAAAAAAREQAAAAAAAAARA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "Spike"
-    },
-    "tile15": {
-        "data": "hwQQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEREAAAAAAAkIiJEAAAAQCJBIiJEAABAEgQkIjJEAEBCAEAiMzMEQEIAQDIzMwRAIgQ0MzNEAEAzQzMzRAAAADQzM0QAAAAAQEREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "Spawn"
-    },
-    "tile16": {
-        "data": "hwQQABAAAAAAAAAAAAAAAAAAIDIAIAMAAAAiMgAiMgAAICIzICIiAwAgMgAgIiIDACADAAAgAwAAIAMAACADAAAgAwAAIAMAACADAAAgAwAAIAMAACADACAiIgMAIgMAICIiAyIiAwAAIjIAIjIAAAAgAwAiAwAAAAAAAAAAAAAAAAAAAAAAAA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "Reverse"
-    },
-    "tile18": {
-        "data": "hwQQABAAAABENDNERAQAAEQkIkNEBAAARDQiM0QEAAA0NCMzQwQAADQzMzMzBAAANCMzNDMEAAA0IzJEMwQAAEQjIkQ0BAAARCQiQ0QEAABENCIzRAQAADQ0IzNDBAAANDMzMzMEAAA0IzM0MwQAADQjMkQzBAAANCMiRDQEAABENDNERAQAAA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "PlatformSpawn"
-    },
-    "tile17": {
-        "data": "hwQQABAAAABEIyJDRAQAAEQkIjNEBAAARDQiM0MEAAA0NCMzMwQAADQzMzMzBAAANCMzNDMEAAA0IzJEMwQAADQjIkQ0BAAARCMiQ0QEAABEJCIzRAQAAEQ0IjNDBAAANDQjMzMEAAA0MzMzMwQAADQjMzQzBAAANCMyRDMEAAA0IyJENAQAAA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "SemiSolid"
-    },
-    "tile19": {
-        "data": "hwQQABAAAAAAAAAAAEBERAAAAABARBQhAAAAQCRC9CEAAABAIkP0LwAAACQyQ/RPAAAAFDJD8k8AAEARMkMSTwAAQBEyQxJBAABAETJDEiEAAEARMkMUIQAAABQyQ/QhAAAAJDJD9C8AAABAIkP0TwAAAEAkQvJPAAAAAEBEEk8AAAAAAEBERA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "Button"
-    },
-    "tile20": {
-        "data": "hwQQABAAAAAAAAAAAEBERAAAAAAAQBQhAAAAAABE9CEAAAAAAET0LwAAAABAQvRPAAAAAEBB8k8AAAAAFEESTwAAAAAUQRJBAAAAABRBEiEAAAAAFEEUIQAAAABAQfQhAAAAAEBC9C8AAAAAAET0TwAAAAAARPJPAAAAAABAEk8AAAAAAEBERA==",
-        "mimeType": "image/x-mkcd-f4",
-        "tilemapTile": true,
-        "displayName": "ButtonPressed"
-    },
     "*": {
         "mimeType": "image/x-mkcd-f4",
         "dataEncoding": "base64",
