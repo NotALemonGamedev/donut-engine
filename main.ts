@@ -351,8 +351,6 @@ namespace DonutEngine {
 
         StageComplete = false
         CameraButtonLock = false
-        InputLocked = false
-        MovementLocked = false
         Donut.setStayInScreen(false)
 
         SpriteSpawnArray = []
@@ -409,6 +407,7 @@ namespace DonutEngine {
         timer.after(2000, function() {
             StartCard.vx = -1000
             InputLocked = false
+            MovementLocked = false
             timer.after(1000, () => sprites.destroy(StartCard))
         })
     }
