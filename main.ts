@@ -88,12 +88,6 @@ namespace DonutEngine {
     let MusicHandlerArray: MusicHandler[] = []
     let MusicStopArray: MusicStop[] = []
 
-    export let CoreTiles: CoreTiles = null
-
-    export function SetCoreTiles(Tiles: CoreTiles) {
-        CoreTiles = Tiles
-    }
-
     export function CreateDonut() {
         Donut = sprites.create(assets.image`Hitbox`, SpriteKind.Player)
         Donut.setFlag(SpriteFlag.Invisible, true)
@@ -644,16 +638,7 @@ namespace DonutEngine {
         CanSpawn: boolean
         ReverseTiles: string[]
     }
-
-    export interface CoreTiles {
-        Spawn: Image
-        Spike: Image
-        Button: Image
-        ButtonPressed: Image
-        Reverse: Image
-        SemiSolid: Image
-    }
-
+    
     export function CreateSpawnTile(SpawnTile: SpawnTile) {
         SpawnTileArray.push(SpawnTile)
     }
