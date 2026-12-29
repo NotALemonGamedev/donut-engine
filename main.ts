@@ -92,6 +92,8 @@ namespace DonutEngine {
 
     let StageClearHandlerArray: StageClearHandler[] = []
 
+    let SoundHandlerArray: SoundHandler[] = []
+
     let EngineTiles: CoreTiles = null
 
     export function SetEngineTiles(Tiles: CoreTiles) {
@@ -557,6 +559,7 @@ namespace DonutEngine {
                 music.play(music.createSoundEffect(WaveShape.Noise, 921, 1, 255, 0, 100, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.InBackground)
             }
         }
+        PlayCustomSounds(Sound)
     }
 
     export function JumpPress() {
@@ -724,5 +727,15 @@ namespace DonutEngine {
 
     function StageClear(Stage: number) {
         for (let StageClearHandler of StageClearHandlerArray) StageClearHandler(Stage)
+    }
+
+    export type SoundHandler = (Sound: string) => void
+
+    export function CreateSound(SoundHandler: SoundHandler) {
+        SoundHandlerArray.push(SoundHandler)
+    }
+
+    function PlayCustomSounds(Sound: string) {
+        for (let SoundHandler of SoundHandlerArray) SoundHandler(Sound)
     }
 }
