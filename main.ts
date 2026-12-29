@@ -459,7 +459,7 @@ namespace DonutEngine {
         }
     }
 
-    export function ApplyKnockback(Sprite: Sprite, Direction: number, Vy: number, Vx: number) {
+    export function ApplyKnockback(Sprite: Sprite, Direction: number, Vy: number, Vx: number, PlayHurtSound: boolean = true) {
         timer.background(function() {
             Sprite.vy = -Vy
             Sprite.vx = -Direction * Vx
@@ -470,7 +470,7 @@ namespace DonutEngine {
                 CoyoteTimer = 0
                 FullJump = false
                 CurrentJumpState = JumpState.Rising
-                Iframes()
+                Iframes(PlayHurtSound)
                 pause(400)
                 if (Lives > 0) MovementLocked = false
             }
