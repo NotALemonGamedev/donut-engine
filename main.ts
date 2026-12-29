@@ -62,6 +62,8 @@ namespace DonutEngine {
     export let CameraShakeDuration = 0
     export let CameraShakeIntensity = 0
     export let CameraButtonLock = false
+    export let CustomCameraOffsetX = 0
+    export let CustomCameraOffsetY = 0
 
     export let Invincible = false
     export let Dead = false
@@ -197,7 +199,7 @@ namespace DonutEngine {
                 }
             }
 
-            scene.centerCameraAt(CameraX, CameraY + CameraOffsetY)
+            scene.centerCameraAt(CameraX + CustomCameraOffsetX, CameraY + CameraOffsetY + CustomCameraOffsetY)
 
             if (Lives > 0) {
                 if (StageComplete) {
