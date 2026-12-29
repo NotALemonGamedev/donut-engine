@@ -88,6 +88,12 @@ namespace DonutEngine {
     let MusicHandlerArray: MusicHandler[] = []
     let MusicStopArray: MusicStop[] = []
 
+    let EngineTiles: CoreTiles = null
+
+    export function SetEngineTiles(Tiles: CoreTiles) {
+        EngineTiles = Tiles
+    }
+
     export function CreateDonut() {
         Donut = sprites.create(assets.image`Hitbox`, SpriteKind.Player)
         Donut.setFlag(SpriteFlag.Invisible, true)
@@ -181,7 +187,7 @@ namespace DonutEngine {
 
             if (Lives > 0 && !CameraButtonLock) CameraX = Donut.x + Lookahead * Direction
 
-            for (let Button of tiles.getTilesByType(assets.tile`Button`)) {
+            for (let Button of tiles.getTilesByType(EngineTiles.Button)) {
                 if (CameraX > Button.x || CameraButtonLock) {
                     CameraButtonLock = true
                     CameraX = Button.x
@@ -193,7 +199,7 @@ namespace DonutEngine {
 
             if (Lives > 0) {
                 if (StageComplete) {
-                    for (let Button of tiles.getTilesByType(assets.tile`ButtonPressed`)) {
+                    for (let Button of tiles.getTilesByType(EngineTiles.ButtonPressed)) {
                         SetDonutAnimation(
                             (Math.sign(Donut.x - Button.x) == 1) ? assets.animation`WinRight` : assets.animation`WinLeft`,
                             (Math.sign(Donut.x - Button.x) == 1) ? "WinRight" : "WinLeft",
@@ -299,16 +305,16 @@ namespace DonutEngine {
         })
 
         scene.onHitWall(SpriteKind.Player, function (Donut, Wall) {
-            if (tiles.getTileImage(Wall) == assets.tile`Spike`) SpikeCollision(Donut, Wall)
+            if (tiles.getTileImage(Wall) == EngineTiles.Spike) SpikeCollision(Donut, Wall)
         })
 
-        scene.onOverlapTile(SpriteKind.Player, assets.tile`Button`, function (Donut, Button) {
+        scene.onOverlapTile(SpriteKind.Player, EngineTiles.Button, function (Donut, Button) {
             if (Donut.bottom < Button.y && Donut.vy > 0) {
                 StopMusic()
                 music.stopAllSounds()
                 InputLocked = true
                 MoveInput = 0
-                tiles.setTileAt(Button, assets.tile`ButtonPressed`)
+                tiles.setTileAt(Button, EngineTiles.ButtonPressed)
                 Donut.vy = -JumpForce * 0.9
                 FullJump = true
                 JumpBuffer = 0
@@ -354,8 +360,8 @@ namespace DonutEngine {
             PlayMusic(Stage)
         }
 
-        for (let Tile of tiles.getTilesByType(assets.tile`Spawn`)) {
-            tiles.setTileAt(Tile, assets.tile`transparency16`)
+        for (let Tile of tiles.getTilesByType(EngineTiles.Spawn)) {
+            tiles.setTileAt(Tile, EngineTiles.Transparency)
             Donut.x = Tile.x
             Donut.y = KeepY ? PreviousY : Tile.y
             CameraX = Tile.x
@@ -364,7 +370,7 @@ namespace DonutEngine {
             Donut.vy = PreviousVy
         }
 
-        SemiSolids = tiles.getTilesByType(assets.tile`SemiSolid`)
+        SemiSolids = tiles.getTilesByType(EngineTiles.SemiSolid)
 
         SpawnSprites()
     }
@@ -405,7 +411,7 @@ namespace DonutEngine {
     export function SpawnSprites() {
         for (let SpawnTile of SpawnTileArray) {
             for (let Tile of tiles.getTilesByType(SpawnTile.Tile)) {
-                tiles.setTileAt(Tile, SpawnTile.ReplacementTile || assets.tile`transparency16`)
+                tiles.setTileAt(Tile, SpawnTile.ReplacementTile || EngineTiles.Transparency)
                 let Spawn: SpriteSpawn = {
                     Spawner: SpawnTile,
                     Tile: Tile,
@@ -415,21 +421,21 @@ namespace DonutEngine {
                     CanSpawn: true,
                     ReverseTiles: []
                 }
-                if (tiles.getTileAt(Tile.col, Tile.row - 1) == assets.tile`Reverse`) {
+                if (tiles.getTileAt(Tile.col, Tile.row - 1) == EngineTiles.Reverse) {
                     Spawn.ReverseTiles.push("Up")
-                    tiles.setTileAt(tiles.getTileLocation(Tile.col, Tile.row - 1), assets.tile`transparency16`)
+                    tiles.setTileAt(tiles.getTileLocation(Tile.col, Tile.row - 1), EngineTiles.Transparency)
                 }
-                if (tiles.getTileAt(Tile.col, Tile.row + 1) == assets.tile`Reverse`) {
+                if (tiles.getTileAt(Tile.col, Tile.row + 1) == EngineTiles.Reverse) {
                     Spawn.ReverseTiles.push("Down")
-                    tiles.setTileAt(tiles.getTileLocation(Tile.col, Tile.row + 1), assets.tile`transparency16`)
+                    tiles.setTileAt(tiles.getTileLocation(Tile.col, Tile.row + 1), EngineTiles.Transparency)
                 }
-                if (tiles.getTileAt(Tile.col + 1, Tile.row) == assets.tile`Reverse`) {
+                if (tiles.getTileAt(Tile.col + 1, Tile.row) == EngineTiles.Reverse) {
                     Spawn.ReverseTiles.push("Right")
-                    tiles.setTileAt(tiles.getTileLocation(Tile.col + 1, Tile.row), assets.tile`transparency16`)
+                    tiles.setTileAt(tiles.getTileLocation(Tile.col + 1, Tile.row), EngineTiles.Transparency)
                 }
-                if (tiles.getTileAt(Tile.col - 1, Tile.row) == assets.tile`Reverse`) {
+                if (tiles.getTileAt(Tile.col - 1, Tile.row) == EngineTiles.Reverse) {
                     Spawn.ReverseTiles.push("Left")
-                    tiles.setTileAt(tiles.getTileLocation(Tile.col - 1, Tile.row), assets.tile`transparency16`)
+                    tiles.setTileAt(tiles.getTileLocation(Tile.col - 1, Tile.row), EngineTiles.Transparency)
                 }
 
                 SpriteSpawnArray.push(Spawn)
@@ -637,6 +643,16 @@ namespace DonutEngine {
         Killed: boolean
         CanSpawn: boolean
         ReverseTiles: string[]
+    }
+
+    export interface CoreTiles {
+        Transparency: Image,
+        Spawn: Image,
+        Spike: Image,
+        Button: Image,
+        ButtonPressed: Image,
+        SemiSolid: Image,
+        Reverse: Image
     }
     
     export function CreateSpawnTile(SpawnTile: SpawnTile) {
