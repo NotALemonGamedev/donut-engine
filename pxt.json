@@ -11,8 +11,7 @@
         "arcade-sprite-util": "github:jwunderl/arcade-sprite-util#v0.6.0",
         "pxt-arcade-image-transform": "github:robo-technical-group/pxt-arcade-image-transform#v1.0.9",
         "Visual-TileMap-Layers": "github:UnsignedArduino/Visual-Tilemap-Layers#v0.0.1",
-        "Color Fading": "github:jwunderl/pxt-color#v0.2.3",
-        "Donut's Adventure Soundtrack": "github:notalemongamedev/donuts-adventure-soundtrack#master"
+        "Color Fading": "github:jwunderl/pxt-color#v0.2.3"
     },
     "files": [
         "main.ts",
