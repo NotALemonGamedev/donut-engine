@@ -75,6 +75,7 @@ namespace DonutEngine {
 
     export let CurrentStage = 1
     export let CurrentPart = 1
+    export let SaveCurrentPart = false
 
     export let StageComplete = false
 
@@ -399,7 +400,7 @@ namespace DonutEngine {
         CurrentJumpState = JumpState.Grounded
         CurrentAnimation = ""
 
-        CurrentPart = 1
+        if (!SaveCurrentPart) CurrentPart = 1
         UpdateStage(CurrentStage, CurrentPart)
     }
 
