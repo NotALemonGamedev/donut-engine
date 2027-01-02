@@ -27,8 +27,11 @@ namespace DonutEngine {
     export let MoveInput = 0
 
     export let MaxSpeed = 200
-    export let Accel = 0.05
-    export let Decel = 0.05
+    export let GroundAccel = 0.05
+    export let GroundDecel = 0.05
+    export let AirAccel = 0.05
+    export let AirDecel = 0.05
+    export let Skidding = false
     export let Direction = 1
     export let TargetDirection = 1
 
@@ -163,16 +166,18 @@ namespace DonutEngine {
             if (SemisolidCheck(Donut)) Grounded = true
 
             if (!MovementLocked) {
+                Skidding = (MoveInput == 1 && Donut.vx < 0 || MoveInput == -1 && Donut.vx > 0)
+
                 if (MoveInput == 1) {
-                    Donut.vx = Math.lerp(Donut.vx, MaxSpeed, Accel)
+                    Donut.vx = Math.lerp(Donut.vx, MaxSpeed, Grounded ? (Skidding ? GroundAccel : GroundDecel) : (Skidding ? AirAccel : AirDecel))
                     TargetDirection = 1
                 }
                 else if (MoveInput == -1) {
-                    Donut.vx = Math.lerp(Donut.vx, -MaxSpeed, Accel)
+                    Donut.vx = Math.lerp(Donut.vx, -MaxSpeed, Grounded ? (Skidding ? GroundAccel : GroundDecel) : (Skidding ? AirAccel : AirDecel))
                     TargetDirection = -1
                 }
                 else {
-                    Donut.vx = Math.lerp(Donut.vx, 0, Decel)
+                    Donut.vx = Math.lerp(Donut.vx, 0, Grounded ? GroundDecel : AirDecel)
                     if (Math.abs(Donut.vx) <= 15) Donut.vx = 0
                 }
 
@@ -226,8 +231,8 @@ namespace DonutEngine {
                         200
                     )
                 } else if (Math.abs(Donut.vx) > 15) SetDonutAnimation(
-                    (TargetDirection == 1) ? assets.animation`RunRight` : assets.animation`RunLeft`,
-                    (TargetDirection == 1) ? "RunRight" : "RunLeft",
+                    Skidding ? TargetDirection == 1 ? assets.animation`SkidRight` : assets.animation`SkidLeft` : TargetDirection == 1 ? assets.animation`RunRight` : assets.animation`RunLeft`,
+                    Skidding ? TargetDirection == 1 ? "SkidRight" : "SkidLeft" : TargetDirection == 1 ? "RunRight" : "RunLeft",
                     50
                 )
                 else SetDonutAnimation(
