@@ -184,11 +184,13 @@ namespace DonutEngine {
                 CheckJumpState()
             }
 
-            timer.background(function() {
-                if (Grounded && Skidding && Math.abs(Donut.vx) > 15) {
-                    music.play(music.createSoundEffect(WaveShape.Square, 1, 4024, 255, 0, 50, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.UntilDone)
+            if (Grounded && Skidding && Math.abs(Donut.vx) > 15) {
+                for (let i = 0; i < 4; i++) {
+                    timer.background(function () {
+                        music.play(music.createSoundEffect(WaveShape.Square, 1, 4024, 255, 0, 50, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.UntilDone)
+                    })
                 }
-            })
+            }
 
             Direction = Math.lerp(Direction, TargetDirection, CameraSmooth)
 
