@@ -169,11 +169,11 @@ namespace DonutEngine {
                 Skidding = (MoveInput == 1 && Donut.vx < 0 || MoveInput == -1 && Donut.vx > 0)
 
                 if (MoveInput == 1) {
-                    Donut.vx = Math.lerp(Donut.vx, MaxSpeed, Grounded ? (Skidding ? GroundAccel : GroundDecel) : (Skidding ? AirAccel : AirDecel))
+                    Donut.vx = Math.lerp(Donut.vx, MaxSpeed, Grounded ? (!Skidding ? GroundAccel : GroundDecel) : (!Skidding ? AirAccel : AirDecel))
                     TargetDirection = 1
                 }
                 else if (MoveInput == -1) {
-                    Donut.vx = Math.lerp(Donut.vx, -MaxSpeed, Grounded ? (Skidding ? GroundAccel : GroundDecel) : (Skidding ? AirAccel : AirDecel))
+                    Donut.vx = Math.lerp(Donut.vx, -MaxSpeed, Grounded ? (!Skidding ? GroundAccel : GroundDecel) : (!Skidding ? AirAccel : AirDecel))
                     TargetDirection = -1
                 }
                 else {
@@ -183,6 +183,12 @@ namespace DonutEngine {
 
                 CheckJumpState()
             }
+
+            timer.background(function() {
+                if (Grounded && Skidding && Math.abs(Donut.vx) > 15) {
+                    music.play(music.createSoundEffect(WaveShape.Square, 1, 4024, 255, 0, 50, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.UntilDone)
+                }
+            })
 
             Direction = Math.lerp(Direction, TargetDirection, CameraSmooth)
 
